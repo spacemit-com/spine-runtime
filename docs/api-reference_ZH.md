@@ -25,6 +25,8 @@
 | `Stream::make_barrier(total)` | 创建指定参与者数量的 Stream 级 Barrier。 |
 | `Stream::make_event()` | 创建手动复位的 Stream 级 Event。 |
 
+`Stream` 只可移动并拥有其 stream：析构即句柄生命周期的终点，此后不得再提交 launch。
+
 ### Future 与同步对象
 
 | API | 功能 |
