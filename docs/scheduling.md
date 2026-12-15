@@ -146,7 +146,7 @@ This model provides the following semantics:
 - Within one Stream, Barriers, Events, and Future joins can be used for inter-tile cooperation. Cross-Stream use returns `CrossStream`.
 - Multiple Streams under the same Backend hold separate core grants and synchronization objects.
 - Hardware Backends can coordinate compute-core budgets across multiple processes; final execution remains subject to the platform's kernel scheduling policy.
-- When a Stream is destroyed, it automatically stops accepting new tasks, finishes or cancels incomplete tasks, and returns Backend resources.
+- When a Stream is destroyed, it automatically stops accepting new tasks, finishes or cancels incomplete tasks, and returns Backend resources. Destruction is the end of the handle's lifetime: a launch submitted while destruction is in progress completes with `Cancelled`, and the stream must not be used after destruction returns.
 - The runtime can report invalid arguments, insufficient resources, wait timeouts, cooperative deadlocks, Backend unavailability, and other conditions through status codes.
 
 ### Per-Core Shared Buffers

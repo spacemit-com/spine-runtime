@@ -146,7 +146,7 @@ Host Thread(s)
 - 同一 Stream 内的 Barrier、Event 和 Future join 可用于 tile 间协作；跨 Stream 使用返回 `CrossStream`。
 - 同一 Backend 下的多个 Stream 分别持有自己的核授权与同步对象。
 - 实板 Backend 可协调多个进程的计算核预算；最终执行仍受平台内核调度策略管理。
-- Stream 析构时自动停止接收新任务、结束或取消未完成任务，并归还 Backend 资源。
+- Stream 析构时自动停止接收新任务、结束或取消未完成任务，并归还 Backend 资源。析构即句柄生命周期的终点：析构进行中提交的 launch 以 `Cancelled` 完成，析构返回后不得再使用该 Stream。
 - 运行时可通过状态码报告参数错误、资源不足、等待超时、协作式死锁和 Backend 不可用等情况。
 
 ### 每核共享缓冲区

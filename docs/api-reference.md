@@ -25,6 +25,8 @@ English | [简体中文](api-reference_ZH.md)
 | `Stream::make_barrier(total)` | Creates a Stream-level Barrier with the specified participant count. |
 | `Stream::make_event()` | Creates a manual-reset Stream-level Event. |
 
+A `Stream` is move-only and owns its stream: destroying it ends the handle's lifetime, so no launch may be submitted afterwards.
+
 ### Futures and Synchronization Objects
 
 | API | Function |
